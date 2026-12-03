@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практична робота №65 — Як про мене збирають дані онлайн</title>
+<style>
+:root{--bg:#f3f7fd;--p:#ffffff;--l:#c9d6ea;--t:#14203a;--m:#4a5b7b;--cy:#0e7490;--vi:#6d28d9;--gr:#047857;--pk:#be185d;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg) radial-gradient(900px 400px at 85% -5%,#d8e8fb 0,transparent 70%) no-repeat;color:var(--t);font:16px/1.55 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+.who{position:sticky;top:0;z-index:5;background:#f3f7fdee;backdrop-filter:blur(6px);border-bottom:1px solid var(--l);padding:10px 16px;font:600 14px ui-monospace,Consolas,monospace;color:var(--m);display:flex;gap:10px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--pk);flex:none}
+.who.ok{color:var(--t)}.who.ok .dot{background:var(--gr)}
+header{padding:28px 0 18px}
+.tag{font:600 14px ui-monospace,Consolas,monospace;color:var(--cy)}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.12;margin:.25em 0 .3em}
+.sub{color:var(--m);margin:0}
+.card{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:20px;margin:0 0 18px}
+h2{display:flex;gap:12px;align-items:center;margin:0 0 4px;font-size:21px}
+h2 b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cy);color:#fff;font-size:16px;flex:none}
+h3{margin:18px 0 4px;font-size:16px;color:var(--cy)}
+.hint{color:var(--m);font-size:14px;margin:4px 0 8px}
+label{display:block;font-size:14px;color:var(--m);margin:14px 0 5px}
+input,textarea{width:100%;background:#fff;color:var(--t);border:1px solid var(--l);border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--cy);outline-offset:1px}
+.bad{border-color:var(--pk)!important}
+.row{display:grid;grid-template-columns:1fr 1fr 120px;gap:12px}
+.svc{border:1px solid var(--l);border-radius:12px;padding:4px 16px 16px;margin:14px 0 0}
+.svc>b{display:block;margin-top:14px;color:var(--vi)}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--t);font-size:16px;margin:12px 0}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--cy)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;background:var(--cy);color:#fff}
+button.g{background:transparent;color:var(--t);border:1px solid var(--l)}
+button:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.err{background:#fdecf3;border:1px solid var(--pk);color:#7a1240;border-radius:10px;padding:12px 16px;margin:0 0 14px}
+.err ul{margin:6px 0 0;padding-left:20px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--l);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--cy)}
+.pw{white-space:pre-wrap;margin:0}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+@media print{:root{--bg:#fff;--p:#fff;--l:#999;--t:#000;--m:#444;--cy:#075985;color-scheme:light}body{background:#fff}.noprint{display:none!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="who noprint" id="who"><span class="dot"></span><span id="whot">Введи прізвище та ім’я — без них роботу не буде записано</span></div>
+<div class="wrap">
+<div id="form">
+<header>
+<div class="tag">Інформатика, 9 клас, тема 65</div>
+<h1>Практична робота №65: як про мене збирають дані онлайн</h1>
+<p class="sub">Заповнюй по порядку й пиши своїми словами. Не вказуй паролі, номери телефонів та інші особисті дані — лише <b>типи</b> даних.</p>
+</header>
+
+<section class="card">
+<h2><b>1</b>Хто виконує</h2>
+<p class="hint">За цими даними вчитель побачить, чия це робота.</p>
+<div class="row">
+<div><label for="sn">Прізвище</label><input id="sn" autocomplete="off" maxlength="40"></div>
+<div><label for="fn">Ім’я</label><input id="fn" autocomplete="off" maxlength="40"></div>
+<div><label for="cl">Клас</label><input id="cl" autocomplete="off" maxlength="8" placeholder="9-А"></div>
+</div>
+</section>
+
+<section class="card">
+<h2><b>2</b>Обери сервіси й дослідь їх</h2>
+<p class="hint">Обери 2–3 сервіси, якими справді користуєшся. Відкрий налаштування профілю → «Конфіденційність» / Privacy й подивись, що там сказано про збір даних. Третій сервіс — за бажанням.</p>
+<div id="svcs"></div>
+<datalist id="dl"><option value="Google / YouTube"><option value="Instagram"><option value="TikTok"><option value="Google Maps"><option value="Онлайн-магазин"><option value="Telegram"><option value="Viber"></datalist>
+</section>
+
+<section class="card">
+<h2><b>3</b>Мій цифровий профіль у сервісах</h2>
+<p class="hint">Це текст для твого слайда в Canva. Слайд із такою назвою зроби окремо й за потреби встав посилання нижче.</p>
+<label for="ta">Які типи даних про мене збирають найчастіше</label><textarea id="ta" maxlength="400"></textarea>
+<label for="tb">Що мене найбільше здивувало або занепокоїло</label><textarea id="tb" maxlength="400"></textarea>
+<label for="tc">Висновок: що я змінив(ла) б у налаштуваннях чи поведінці онлайн (2–3 речення)</label><textarea id="tc" maxlength="500"></textarea>
+<label for="canva">Посилання на слайд у Canva (необов’язково)</label><input id="canva" maxlength="300" placeholder="https://www.canva.com/…">
+</section>
+
+<section class="card">
+<h2><b>4</b>Перевір і здай</h2>
+<label class="chk" for="pr"><input id="pr" type="checkbox">Я підготував(ла) виступ на 1–2 хвилини: сервіси, один приклад із таблиці, головний висновок</label>
+<label class="chk" for="ok"><input id="ok" type="checkbox">Підтверджую: це моя робота, написана своїми словами</label>
+<div id="err" class="err" hidden></div>
+<div class="acts"><button id="go">Здати роботу</button><button class="g" id="rs">Очистити все</button></div>
+<p class="hint" id="note"></p>
+</section>
+</div>
+<div id="rep" hidden></div>
+</div>
+
+<script>
+// Щоб звіти автоматично надходили вчителю, встав сюди адресу веб-додатка Google Apps Script.
+// Якщо рядок порожній — нічого не надсилається, учень зберігає звіт сам.
+const SUBMIT_URL = "";
+
+const $ = id => document.getElementById(id);
+const g = id => $(id).value.trim();
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY = "pr65_v1", T0 = document.title;
+let last = null;
+
+$("svcs").innerHTML = [1, 2, 3].map(i => `<div class="svc"><b>Сервіс ${i}${i == 3 ? " (за бажанням)" : ""}</b>
+<label for="n${i}">Назва сервісу</label><input id="n${i}" list="dl" autocomplete="off" maxlength="60" placeholder="Наприклад: TikTok">
+<label for="d${i}">Які дані про мене збирають</label><textarea id="d${i}" maxlength="400"></textarea>
+<label for="u${i}">Для чого це можуть використовувати (реклама, рекомендації, аналітика, безпека…)</label><textarea id="u${i}" maxlength="400"></textarea>
+<label for="r${i}">Можливі ризики для користувача (втрата приватності, таргетинг, витік даних, маніпуляції)</label><textarea id="r${i}" maxlength="400"></textarea></div>`).join("");
+$("note").textContent = SUBMIT_URL
+  ? "Після натискання «Здати роботу» звіт також надійде вчителю."
+  : "Нічого не надсилається в мережу: звіт ти зберігаєш сам — файлом або PDF.";
+
+function save() {
+  try {
+    const d = {};
+    document.querySelectorAll("input,textarea").forEach(e => d[e.id] = e.type == "checkbox" ? e.checked : e.value);
+    sessionStorage.setItem(KEY, JSON.stringify(d));
+  } catch (_) {}
+}
+function load() {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(KEY) || "{}");
+    for (const k in d) { const e = $(k); if (e) e.type == "checkbox" ? e.checked = d[k] : e.value = d[k]; }
+  } catch (_) {}
+}
+function who() {
+  const a = g("sn"), b = g("fn"), ok = a.length > 1 && b.length > 1;
+  $("who").classList.toggle("ok", ok);
+  $("whot").textContent = ok ? `Виконує: ${a} ${b}${g("cl") ? ", " + g("cl") : ""}` : "Введи прізвище та ім’я — без них роботу не буде записано";
+}
+document.addEventListener("input", e => { e.target.classList.remove("bad"); save(); who(); });
+load(); who();
+
+function collect() {
+  return {
+    sn: g("sn"), fn: g("fn"), cl: g("cl"),
+    s: [1, 2, 3].map(i => ({ n: g("n" + i), d: g("d" + i), u: g("u" + i), r: g("r" + i) })),
+    a: g("ta"), b: g("tb"), c: g("tc"), canva: g("canva"), ok: $("ok").checked, pr: $("pr").checked
+  };
+}
+function check(o) {
+  const e = [], L = (v, m = 10) => v.length >= m;
+  if (o.sn.length < 2) e.push(["sn", "Введи прізвище"]);
+  if (o.fn.length < 2) e.push(["fn", "Введи ім’я"]);
+  o.s.forEach((x, i) => {
+    const k = i + 1;
+    if (i < 2 || x.n || x.d || x.u || x.r) {
+      if (!x.n) e.push(["n" + k, `Сервіс ${k}: вкажи назву`]);
+      [["d", "які дані збирають"], ["u", "для чого використовують"], ["r", "можливі ризики"]].forEach(([p, t]) => {
+        if (!L(x[p])) e.push([p + k, `Сервіс ${k}: заповни поле «${t}» (хоча б кілька слів)`]);
+      });
+    }
+  });
+  [["a", "типи даних, які збирають найчастіше"], ["b", "що здивувало або занепокоїло"], ["c", "висновок (2–3 речення)"]].forEach(([p, t]) => {
+    if (!L(o[p], 20)) e.push(["t" + p, `Підсумок: ${t}`]);
+  });
+  if (!o.ok) e.push(["ok", "Постав позначку, що це твоя робота"]);
+  return e;
+}
+
+$("go").onclick = () => {
+  const o = collect(), e = check(o), b = $("err");
+  document.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
+  if (e.length) {
+    b.innerHTML = "<b>Ще потрібно:</b><ul>" + e.map(x => `<li>${x[1]}</li>`).join("") + "</ul>";
+    b.hidden = false;
+    e.forEach(x => $(x[0]).classList.add("bad"));
+    b.scrollIntoView({ block: "center" });
+    return;
+  }
+  b.hidden = true;
+  o.s = o.s.filter(x => x.n);
+  o.t = new Date().toLocaleString("uk-UA");
+  show(o); send(o);
+};
+$("rs").onclick = () => { if (confirm("Очистити всі поля?")) { try { sessionStorage.removeItem(KEY); } catch (_) {} location.reload(); } };
+
+function show(o) {
+  last = o;
+  document.title = `ПР65 ${o.sn} ${o.fn}`;
+  const p = t => `<p class="pw">${esc(t)}</p>`;
+  $("rep").innerHTML = `
+<header><div class="tag">Звіт: практична робота №65</div><h1>${esc(o.sn)} ${esc(o.fn)}</h1>
+<p class="sub">${o.cl ? "Клас: " + esc(o.cl) + ". " : ""}Виконано: ${esc(o.t)}</p></header>
+<section class="card"><h2>Як про мене збирають дані онлайн</h2><div class="tw"><table>
+<tr><th>Сервіс</th><th>Які дані про мене збирають</th><th>Для чого це можуть використовувати</th><th>Можливі ризики</th></tr>
+${o.s.map(x => `<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.d)}</td><td>${esc(x.u)}</td><td>${esc(x.r)}</td></tr>`).join("")}
+</table></div></section>
+<section class="card"><h2>Мій цифровий профіль у сервісах</h2>
+<h3>Типи даних, які збирають найчастіше</h3>${p(o.a)}
+<h3>Що найбільше здивувало або занепокоїло</h3>${p(o.b)}
+<h3>Висновок</h3>${p(o.c)}
+${o.canva ? `<h3>Слайд у Canva</h3>${p(o.canva)}` : ""}
+</section>
+<section class="card"><p class="pw">${o.pr ? "Виступ на 1–2 хвилини підготовлено. " : ""}Підтверджую: це моя робота, написана своїми словами.</p></section>
+<p class="hint noprint">Збережи звіт і здай його вчителеві (наприклад, у Google Classroom). У ньому вказано твоє прізвище, ім’я та час виконання.</p>
+<div class="acts noprint"><button id="dl">Зберегти файлом .txt</button><button id="pf">Друк або PDF</button><button class="g" id="ed">Повернутися до редагування</button></div>
+<p class="hint noprint" id="st"></p>`;
+  $("dl").onclick = download;
+  $("pf").onclick = () => window.print();
+  $("ed").onclick = () => { $("rep").hidden = true; $("form").hidden = false; document.title = T0; scrollTo(0, 0); };
+  $("form").hidden = true; $("rep").hidden = false; scrollTo(0, 0);
+}
+
+function txt(o) {
+  const L = ["ПРАКТИЧНА РОБОТА №65. Як про мене збирають дані онлайн", `Учень: ${o.sn} ${o.fn}`, `Клас: ${o.cl || "—"}`, `Виконано: ${o.t}`, ""];
+  o.s.forEach((x, i) => L.push(`Сервіс ${i + 1}: ${x.n}`, `  Які дані збирають: ${x.d}`, `  Для чого використовують: ${x.u}`, `  Ризики: ${x.r}`, ""));
+  L.push("МІЙ ЦИФРОВИЙ ПРОФІЛЬ У СЕРВІСАХ", `Типи даних: ${o.a}`, `Що здивувало або занепокоїло: ${o.b}`, `Висновок: ${o.c}`, `Слайд у Canva: ${o.canva || "—"}`, "", "Підтверджую: це моя робота, написана своїми словами.");
+  return L.join("\r\n");
+}
+function download() {
+  const f = "ПР65_" + (last.sn + "_" + last.fn).replace(/[^\p{L}\p{N}]+/gu, "_") + ".txt";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + txt(last)], { type: "text/plain;charset=utf-8" }));
+  a.download = f; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function send(o) {
+  if (!SUBMIT_URL) return;
+  const st = $("st");
+  st.textContent = "Надсилаю вчителю…";
+  fetch(SUBMIT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(o) })
+    .then(() => st.textContent = "Роботу надіслано вчителю.")
+    .catch(() => st.textContent = "Не вдалося надіслати. Збережи файл і здай через Classroom.");
+}
+</script>
+</body>
+</html>
