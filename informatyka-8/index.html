@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інформатика. 8 клас</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#1d2433;--card:#fff;--ac:#2f6fed;--ok:#1f9d55;--bad:#d64545;--bd:#d9dde8}
+@media (prefers-color-scheme:dark){:root{--bg:#161a23;--fg:#e8ebf3;--card:#212736;--ac:#6b9bff;--ok:#43c47a;--bad:#ff6b6b;--bd:#374058}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Arial,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.6em 0 .2em}.sub{opacity:.7;margin:0 0 1em}
+.card,.ex{display:block;width:100%;text-align:left;background:var(--card);color:inherit;border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:10px 0}
+button.card{cursor:pointer;font:inherit}button.card:hover{border-color:var(--ac)}
+.card span,.card small{display:block}.card small{opacity:.7}
+.ex h3{margin:0 0 6px;color:var(--ac);font-size:.95rem}.q{font-weight:600;margin:.2em 0 .6em}
+.btn,.mv,.opt{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer;margin:4px 4px 4px 0}
+.btn{background:var(--ac);color:#fff;border-color:var(--ac)}.btn.alt{background:none;color:inherit;border-color:var(--bd)}
+.opt{display:block;width:100%;text-align:left}
+.ok{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 18%,transparent)!important}
+.bad{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 18%,transparent)!important}
+.row{display:flex;gap:8px;align-items:center;margin:4px 0;flex-wrap:wrap}.row .l{flex:1;min-width:160px}
+select,input:not([type=checkbox]){font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:5px 8px;max-width:100%}
+.fb{min-height:1.4em;margin:.4em 0 0}.fl{line-height:2.2}
+.box{border:1px dashed var(--bd);border-radius:8px;padding:10px;margin:6px 0;white-space:pre-wrap}mark{background:#ffd54a;color:#000;border-radius:3px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.tabs{display:flex;gap:6px;margin:10px 0}.tab{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 18px;cursor:pointer}.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.th{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:4px 18px 12px}.th h3{color:var(--ac);margin:1em 0 .3em;font-size:1.05rem}.th table{border-collapse:collapse;width:100%;margin:8px 0}.th td,.th th{border:1px solid var(--bd);padding:5px 8px;text-align:left}.th li{margin:.2em 0}
+.note{border-left:4px solid var(--ac);padding:2px 12px;margin:10px 0;background:color-mix(in srgb,var(--ac) 10%,transparent)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="lessons.js"></script>
+<script>
+const L=window.LESSONS,app=document.getElementById('app'),B={};
+let st={};try{st=JSON.parse(localStorage.getItem('prog')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('prog',JSON.stringify(st))}catch(e){}};
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const cnt=l=>Object.values(st[l.id]||{}).filter(Boolean).length;
+
+B.quiz=(x,done)=>{const c=el('div');c.append(el('p','q',x.q));const fb=el('p','fb');const bs=[];
+sh(x.o.map((t,i)=>[t,i])).forEach(([t,i])=>{const b=el('button','opt',t);bs.push([b,i]);
+b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;const ok=i===x.a;bs.forEach(([q,j])=>{if(j===x.a)q.classList.add('ok')});if(!ok)b.classList.add('bad');fb.textContent=(ok?'✅ Правильно. ':'❌ Неправильно. ')+(x.e||'');done(ok)};c.append(b)});
+c.append(fb);return c};
+
+B.match=(x,done)=>{const c=el('div');c.append(el('p','q',x.q));const R=sh(x.p.map(p=>p[1]));
+const S=x.p.map(p=>{const r=el('div','row');r.append(el('span','l',p[0]));const s=el('select',null,'<option value="">—</option>'+R.map(v=>`<option>${v}</option>`).join(''));r.append(s);c.append(r);return s});
+const b=el('button','btn','Перевірити'),fb=el('p','fb');
+b.onclick=()=>{let n=0;S.forEach((s,i)=>{const ok=s.value===x.p[i][1];n+=ok;s.className=ok?'ok':'bad'});fb.textContent=`Правильно: ${n} з ${x.p.length}`;done(n===x.p.length)};
+c.append(b,fb);return c};
+
+B.order=(x,done)=>{const c=el('div');c.append(el('p','q',x.q));let a=sh(x.i);while(a.length>1&&a.join()===x.i.join())a=sh(x.i);
+const box=el('div'),fb=el('p','fb');
+const draw=()=>{box.innerHTML='';a.forEach((t,i)=>{const r=el('div','row');r.append(el('span','l',(i+1)+'. '+t));
+[['↑',-1],['↓',1]].forEach(([s,d])=>{const b=el('button','mv',s);b.onclick=()=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];draw()};r.append(b)});box.append(r)})};
+draw();const b=el('button','btn','Перевірити');
+b.onclick=()=>{const ok=a.join('|')===x.i.join('|');fb.textContent=ok?'✅ Порядок правильний':'❌ Порядок неправильний, спробуйте ще';done(ok)};
+c.append(box,b,fb);return c};
+
+B.fill=(x,done)=>{const c=el('div');c.append(el('p','q',x.q));const p=el('p','fl'),A=[];
+x.s.split(/\[\[(.+?)\]\]/).forEach((s,i)=>{if(i%2){const v=s.split('|').map(w=>w.trim().toLowerCase());const n=el('input');n.size=Math.max(6,v[0].length+2);A.push([n,v]);p.append(n)}else p.append(document.createTextNode(s))});
+const b=el('button','btn','Перевірити'),fb=el('p','fb');
+b.onclick=()=>{let n=0;A.forEach(([i,v])=>{const ok=v.includes(i.value.trim().toLowerCase());n+=ok;i.className=ok?'ok':'bad'});fb.textContent=`Правильно: ${n} з ${A.length}`;done(n===A.length)};
+c.append(p,b,fb);return c};
+
+B.finder=(x,done)=>{const c=el('div');c.append(el('p','q',x.q));let t=x.text;
+const box=el('div','box'),info=el('p','fb'),f=el('input'),r=el('input'),row=el('div','row');
+f.placeholder='Знайти';r.placeholder='Замінити на';
+const ck=s=>{const l=el('label'),k=el('input');k.type='checkbox';l.append(k,' '+s);return[l,k]};
+const[l1,k1]=ck('Враховувати регістр'),[l2,k2]=ck('Лише слово цілком');
+const rx=()=>{if(!f.value)return null;let s=f.value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(k2.checked)s='(?<![\\p{L}\\p{N}_])'+s+'(?![\\p{L}\\p{N}_])';return new RegExp(s,'gu'+(k1.checked?'':'i'))};
+const draw=()=>{const g=rx();let n=0;box.innerHTML=g?esc(t).replace(g,m=>{n++;return'<mark>'+m+'</mark>'}):esc(t);info.textContent=g?`Знайдено збігів: ${n}`:''};
+[f,r].forEach(i=>i.oninput=draw);[k1,k2].forEach(k=>k.onchange=draw);
+const b1=el('button','btn','Замінити все'),b2=el('button','btn alt','Відновити текст'),b3=el('button','btn','Перевірити'),fb=el('p','fb');
+b1.onclick=()=>{const g=rx();if(g){t=t.replace(g,()=>r.value);draw()}};
+b2.onclick=()=>{t=x.text;draw()};
+b3.onclick=()=>{const ok=t===x.res;fb.textContent=ok?'✅ Усе замінено правильно':'❌ Текст не збігається з потрібним результатом. Перевірте параметри пошуку.';done(ok)};
+row.append(f,r,l1,l2);c.append(row,box,info,b1,b2,b3,fb);draw();return c};
+
+const T=window.TOPICS;
+const lcard=(l,i)=>{const c=el('button','card',`<b>Урок ${l.n} · ${l.date}</b><span>${l.title}</span><small>${l.pg} · виконано ${cnt(l)} з ${l.ex.length}</small>`);c.onclick=()=>lesson(i);return c};
+const home=()=>{app.innerHTML='';
+app.append(el('h1',null,'Інформатика'),el('p','sub','8 клас · за підручником О. Бондаренко та ін. (2025)'));
+T.forEach(t=>{const n=L.filter(l=>l.topic===t.id).length;const c=el('button','card',`<b>Розділ ${t.id}</b><span>${t.title}</span><small>Уроки ${t.from}–${t.to} · ${n?'готово уроків: '+n:'матеріали з’являться пізніше'}</small>`);c.onclick=()=>topic(t.id);app.append(c)})};
+const topic=id=>{const t=T.find(x=>x.id===id);app.innerHTML='';
+const back=el('button','btn alt','← До розділів');back.onclick=home;
+app.append(back,el('h1',null,`Розділ ${t.id}. ${t.title}`),el('p','sub',`Уроки ${t.from}–${t.to}`));
+const ls=L.map((l,i)=>[l,i]).filter(([l])=>l.topic===id);
+if(!ls.length)app.append(el('p','sub','Матеріали до цього розділу з’являться пізніше.'));
+ls.forEach(([l,i])=>app.append(lcard(l,i)))};
+
+const lesson=i=>{const l=L[i];app.innerHTML='';
+const back=el('button','btn alt','← До розділу'),pr=el('div','bar','<i></i>');back.onclick=()=>topic(l.topic);
+const upd=()=>{pr.firstChild.style.width=100*cnt(l)/l.ex.length+'%';pr.title=`${cnt(l)} з ${l.ex.length}`};
+const tb=el('div','tabs'),pt=el('div','th',l.th||'<p>Теорія з’явиться пізніше.</p>'),pe=el('div');
+const tabs=[['Теорія',pt],['Вправи',pe]].map(([n,p])=>{const b=el('button','tab',n);b.onclick=()=>{tabs.forEach(([x,y])=>{x.classList.toggle('on',x===b);y.hidden=y!==p})};tb.append(b);return[b,p]});
+app.append(back,el('h1',null,`Урок ${l.n}. ${l.title}`),el('p','sub',`${l.date} · ${l.pg}`),tb,pt,pe);
+pe.append(pr);
+l.ex.forEach((x,k)=>{const c=el('section','ex');c.append(el('h3',null,`Вправа ${k+1}`),B[x.t](x,ok=>{(st[l.id]=st[l.id]||{})[k]=ok;save();upd()}));pe.append(c)});
+const rs=el('button','btn alt','Скинути результати');rs.onclick=()=>{st[l.id]={};save();lesson(i)};pe.append(rs);upd();tabs[0][0].click()};
+home();
+</script>
+</body>
+</html>
