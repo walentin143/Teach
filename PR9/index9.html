@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Інформатика, 9 клас — Безпека цифрових систем</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Georgia,"Times New Roman",serif;background:#eef2f7;color:#1b2333}
+header{background:#1e293b;color:#fff;padding:14px 18px}h1{margin:0 0 8px;font-size:21px}
+.who{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.who input{padding:6px 9px;border:1px solid #94a3b8;border-radius:6px;font:inherit}
+body.pa .sec{display:block}
+@media print{.sec+.sec{break-before:page}}
+nav{display:flex;gap:6px;padding:10px 18px;flex-wrap:wrap}nav button{flex:1;min-width:150px;padding:10px;border:0;border-radius:8px;color:#fff;font:inherit;font-weight:700;cursor:pointer;opacity:.5}nav button.on{opacity:1;outline:3px solid #1e293b33}
+main{max-width:880px;margin:0 auto;padding:0 18px 40px}
+.sec{display:none;background:#fff;border-radius:12px;padding:4px 22px 22px;box-shadow:0 1px 4px #0002}.sec.on{display:block}
+h2{border-left:8px solid var(--c);padding-left:10px;color:var(--c)}h3{color:var(--c);margin:24px 0 6px;border-bottom:2px solid var(--c)}h4{margin:16px 0 2px}
+li{margin:5px 0}.q{margin:12px 0}.q p{margin:0 0 4px}
+.opt{display:block;width:100%;text-align:left;margin:3px 0;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font:inherit;cursor:pointer}
+.opt.y{background:#bbf7d0;border-color:#16a34a}.opt.n{background:#fecaca;border-color:#dc2626}
+label{display:block;margin:9px 0 2px;font-weight:700}
+.f{width:100%;padding:7px 9px;border:1px solid #94a3b8;border-radius:6px;font:inherit;font-weight:400;resize:none}
+.tk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.tk span{flex:1 1 100%}.tk input{width:200px;padding:6px 8px;font:inherit}
+button.b{background:var(--c);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;margin:6px 8px 0 0}
+.sec li a{color:var(--c);font-weight:700}
+.rep{margin-top:26px;padding:4px 16px 14px;background:#f1f5f9;border-radius:10px;border-left:6px solid var(--c)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media print{.no,nav{display:none!important}body,.sec{background:#fff;box-shadow:none}header{background:#fff;color:#000;border-bottom:2px solid #000}.who input{border:0;font-weight:700}.f{border:1px solid #666}}
+</style></head><body>
+<header><h1>Інформатика, 9 клас. Безпека цифрових систем</h1>
+<div class="who"><input id="nm" autocomplete="off" placeholder="Прізвище та ім’я"><input id="kl" autocomplete="off" placeholder="Клас" style="width:90px"><span id="dt"></span></div></header>
+<nav></nav><main></main>
+<div class="no" style="max-width:880px;margin:0 auto;padding:0 18px 40px"><div class="rep" style="--c:#1e293b"><h3>Зберегти роботу</h3><p>Виконайте потрібні частини й натисніть кнопку. Вийде один PDF-файл з усіма трьома частинами: у вікні друку оберіть «Зберегти як PDF» і прикріпіть файл до завдання в Google Classroom.</p><button class="b" onclick="pr()">Зберегти звіт (PDF)</button></div></div>
+<script>
+/* Дата заняття, яка друкується у звіті. */
+const DATE="11.12.2026";
+
+const $=s=>document.querySelector(s),E=(t,h,c)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;if(c)e.className=c;return e};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const cz=(s,k)=>s.replace(/[A-Z]/g,c=>String.fromCharCode((c.charCodeAt(0)-65+k%26+26)%26+65));
+function tz(){$("#co").textContent=cz($("#ct").value.toUpperCase(),+$("#ck").value)}
+const a=rnd(10,63),b=rnd(10,63),w=["CRYPTO","BLOCK","TOKEN","DATA","KEY","HASH"][rnd(0,5)],k=rnd(1,5);
+const P=[
+{n:"Частина 1 · Тема 64",c:"#2563eb",t:"Електронна демократія, електронне урядування, цифровий підпис",
+th:["<b>Цифрова трансформація держави</b> — систематичне впровадження інформаційно-комунікаційних технологій у роботу органів влади. Мета — доступні, прозорі та ефективні послуги.",
+"<b>Електронна демократія</b>: електронні петиції, онлайн-консультації, публічні обговорення, «бюджет участі».",
+"<b>Електронне урядування</b>: цифрова інфраструктура держави — електронні реєстри, мобільні застосунки, онлайн-сервіси (реєстрація ФОП, довідки, витяги, запис до черги).",
+"<b>Електронні послуги</b> — публічні послуги онлайн. Переваги: доступність 24/7, менше черг, прозорість. Ризики: залежність від ІТ-систем і кіберзахисту, витік персональних даних.",
+"<b>Електронний цифровий підпис (ЕЦП)</b> — дані, отримані криптографічним перетворенням, які забезпечують цілісність документа та ідентифікацію автора. За правовим статусом прирівняний до власноручного підпису.",
+"Пара ключів: <b>закритий</b> ключ підписує, <b>відкритий</b> — перевіряє. Передати ключ або пароль іншій особі означає передати право підпису від вашого імені."],
+q:[["Для чого потрібен закритий ключ ЕЦП?",["Щоб перевіряти чужий підпис","Щоб підписувати документ","Щоб захистити Wi-Fi","Щоб реєструвати домен"],1],
+["Що означає передати свій ключ або пароль іншій людині?",["Нічого особливого","Передати право підпису від свого імені","Зробити копію документа","Підвищити безпеку"],1],
+["Яку юридичну силу має документ, підписаний ЕЦП?",["Меншу, ніж паперовий","Таку саму, як звичайний підписаний","Лише в банках","Жодної"],1],
+["Що є ризиком електронних послуг?",["Доступність 24/7","Менше черг","Витік персональних даних при слабкій безпеці","Прозорість рішень"],2]],
+w:[["#Практична робота №64. Маршрут однієї е-послуги"],["Оберіть послугу","s",["Реєстрація місця проживання","Реєстрація ФОП","Витяг / довідка","Запис до електронної черги"]],
+["Через який портал / застосунок надається послуга","i"],["Кроки онлайн (крок 1, 2, 3…)","t"],["Чи потрібен електронний підпис і на якому етапі","i"],["Які дані має ввести користувач","t"],
+["Посилання на візуальну карту в Canva (доступ за покликанням)","i"],["Висновок (3–4 речення): вигода для громадянина, ризики, чи кращий онлайн-формат","t"]]},
+{n:"Частина 2 · Тема 65",c:"#059669",t:"Великі дані, криптовалюти, блокчейн, NFT, кодування та шифрування, системи числення",
+th:["<b>Дані</b> — відомості, подані у формі, придатній для зберігання й опрацювання. Масовий збір даних створює профілі користувачів: інтереси, звички, фінансову поведінку.",
+"<b>Великі дані</b> — різнорідні масиви надзвичайно великого обсягу, що надходять з високою швидкістю. Властивості 3V: volume, velocity, variety.",
+"<b>Блокчейн</b> — розподілений реєстр транзакцій, що зберігається на багатьох комп’ютерах; блоки послідовно з’єднані криптографічними хешами. <b>Криптовалюта</b> — цифрові гроші як записи в блокчейні.",
+"<b>NFT</b> — унікальний токен, що засвідчує право власності на цифровий об’єкт. На відміну від криптовалют, не є взаємозамінним.",
+"<b>Кодування</b> — подання даних у певному форматі (ASCII, Unicode, UTF-8, JPEG, MP4). <b>Шифрування</b> — перетворення даних у вигляд, незрозумілий без ключа (HTTPS, наскрізне шифрування в месенджерах).",
+"<b>Система числення</b> — спосіб запису чисел обмеженим набором символів. Комп’ютер працює у двійковій системі (0 і 1): усі дані — послідовності бітів."],
+q:[["Що означає 3V для великих даних?",["volume, velocity, variety","value, video, virus","view, vote, variable","volume, voltage, vector"],0],
+["Чим NFT відрізняється від криптовалюти?",["Існує у фізичній формі","Кожен токен унікальний і не є взаємозамінним","Не використовує блокчейн","Зберігається на одному сервері"],1],
+["Що з переліченого є шифруванням?",["Збереження тексту в UTF-8","Стиснення фото у JPEG","Наскрізне шифрування листування","Запис числа у двійковій системі"],2],
+["Де зберігається блокчейн?",["На одному центральному сервері","Одночасно на багатьох комп’ютерах мережі","Лише на флешці","У паперових реєстрах"],1]],
+tk:[["Запишіть число <b>"+a+"</b> у двійковій системі числення.",a.toString(2)],["Запишіть у десятковій системі число <b>"+b.toString(2)+"</b>.",""+b],
+["Слово <b>"+cz(w,k)+"</b> зашифровано шифром Цезаря: кожну літеру англійського алфавіту зсунули на "+k+" поз. уперед. Розшифруйте його.",w]],
+x:`<h4>Інструмент: шифр Цезаря</h4><input id="ct" class="f" style="max-width:340px" placeholder="Текст латиницею" oninput="tz()"> <label>Зсув <input id="ck" type="number" value="3" min="1" max="25" style="width:80px;padding:5px" oninput="tz()"></label><p>Результат: <b id="co"></b></p>`,
+w:[["#Практична робота №65. Як про мене збирають дані онлайн"],...[1,2,3].flatMap(n=>[["#Сервіс "+n+(n>2?" (за бажанням)":"")],["Назва сервісу","i"],["Які дані про мене збирають","t"],["Для чого це можуть використовувати","t"],["Можливі ризики для користувача","t"]]),
+["#Підсумок"],["Посилання на слайд Canva «Мій цифровий профіль у сервісах»","i"],["Що вас найбільше здивувало або занепокоїло; що ви зміните в налаштуваннях (2–3 речення)","t"]]},
+{n:"Частина 3 · Теми 66–67",c:"#7c3aed",t:"Штучний інтелект: тексти, зображення, переклад",
+th:["<b>Штучний інтелект (ШІ)</b> — здатність обчислювальних систем виконувати завдання, співмірні з людським інтелектом: навчання, міркування, сприйняття, ухвалення рішень.",
+"Чому з’явився ШІ: величезні обсяги даних; задачі, які не опишеш правилами «якщо А — зроби Б» (розпізнати кота на фото); розвиток процесорів, відеокарт і хмарних обчислень.",
+"<b>Машинне навчання</b> — підхід, коли комп’ютер вчиться на прикладах і налаштовує параметри так, щоб менше помилятися.",
+"Межі ШІ: немає свідомості, емоцій і власної волі; працює зі структурами даних і ймовірностями; залежить від якості даних; може помилятися.",
+"ШІ щодня: рекомендації в YouTube і TikTok, автопереклад, фільтри спаму, навігація, розблокування телефона за обличчям.",
+"Інструменти: тексти — ChatGPT, Google Gemini; зображення — Canva, Microsoft Designer, Adobe Express; переклад — DeepL; перевірка текстів — Grammarly, LanguageTool."],
+q:[["Машинне навчання — це…",["програма, що працює за жорстким списком правил","підхід, коли комп’ютер вчиться на прикладах","ремонт обладнання","вид антивіруса"],1],
+["Що правильно про ШІ?",["Має власну волю та емоції","Працює зі структурами даних і ймовірностями","Завжди відповідає правильно","Не залежить від даних"],1],
+["Чим можна згенерувати зображення за текстовим описом?",["Microsoft Designer","DeepL","LanguageTool","HTTPS"],0],
+["Чи можна довіряти відповіді ШІ без перевірки?",["Так, завжди","Ні, її потрібно перевіряти","Так, якщо вона написана впевнено","Так, якщо вона довга"],1]],
+w:[["#Практична робота №66–67. Один запит — різні відповіді"],["Навчальне запитання (одне речення українською)","i"],["Сервіс 1","s",["ChatGPT","Google Gemini","Microsoft Copilot","Інший"]],["Сервіс 2","s",["ChatGPT","Google Gemini","Microsoft Copilot","Інший"]],
+["Відповідь сервісу 1 (коротко)","t"],["Відповідь сервісу 2 (коротко)","t"],["Порівняння: що зрозуміліше, розбіжності, помилки","t"],["Посилання на слайд Canva","i"],["Висновок (2–3 речення): який сервіс корисніший для навчання; чи можна довіряти без перевірки","t"]]}];
+/* Власні відео: додайте в потрібну частину {t:"Назва",u:"https://www.youtube.com/watch?v=…"} — посилання з’явиться першим у списку. */
+const VID=[[],[],[]];
+[[["Дія та електронні послуги","Дія як користуватися електронні послуги"],["Електронний цифровий підпис: що це","електронний цифровий підпис що це таке"],["Електронні петиції","електронні петиції як працюють"]],
+[["Блокчейн простими словами","блокчейн простими словами українською"],["NFT: що це таке","NFT що це таке українською"],["Двійкова система числення","двійкова система числення"],["Великі дані (Big Data)","великі дані Big Data що це"]],
+[["Що таке штучний інтелект","штучний інтелект що це простими словами українською"],["Машинне навчання для школярів","машинне навчання для школярів"],["Як працювати з чат-ботами","ChatGPT Gemini як користуватися школярам"]]].forEach((v,i)=>P[i].v=v);
+const S=P.map(()=>({g:0,m:0}));
+function upd(i){const f=[...$("#s"+i).querySelectorAll(".w .f")],n=f.filter(x=>x.value.trim()).length;$("#r"+i).innerHTML="Автоперевірка: <b>"+S[i].g+" з "+S[i].m+"</b>. Практичну роботу заповнено: <b>"+n+" з "+f.length+"</b> полів."}
+function chk(){if(!$("#nm").value.trim()||!$("#kl").value.trim()){alert("Спочатку введіть прізвище, ім’я та клас угорі сторінки.");return 0}return 1}
+function pr(){if(!chk())return;P.forEach((_,i)=>upd(i));document.title="Інф9_"+$("#nm").value.trim();document.body.classList.add("pa");
+document.querySelectorAll("textarea").forEach(t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"});print();document.body.classList.remove("pa")}
+onafterprint=()=>document.body.classList.remove("pa");
+P.forEach((p,i)=>{
+const t=E("button",p.n);t.id="t"+i;t.style.background=p.c;t.onclick=()=>location.hash=i+1;$("nav").append(t);
+const s=E("section",null,"sec");s.id="s"+i;s.style.setProperty("--c",p.c);s.append(E("h2",p.t),E("h3","Теорія","no"));
+const u=E("ul",null,"no");p.th.forEach(x=>u.append(E("li",x)));const vd=E("ul",null,"no");VID[i].forEach(o=>vd.append(E("li","<a href='"+o.u+"' target='_blank' rel='noopener'>▶ "+o.t+"</a>")));
+p.v.forEach(([t,q])=>vd.append(E("li","<a href='https://www.youtube.com/results?search_query="+encodeURIComponent(q)+"' target='_blank' rel='noopener'>▶ "+t+" (пошук на YouTube)</a>")));
+s.append(u,E("h3","Відео для перегляду","no"),vd,E("h3","Перевірте себе"));
+p.q.forEach(([q,o,r])=>{S[i].m++;const d=E("div",null,"q");d.append(E("p","<b>"+q+"</b>"));
+o.forEach((x,j)=>{const e=E("button",x,"opt");e.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;if(j==r){e.classList.add("y");S[i].g++}else{e.classList.add("n");d.children[r+1].classList.add("y")}upd(i)};d.append(e)});s.append(d)});
+(p.tk||[]).forEach(([q,r])=>{S[i].m++;const d=E("div",null,"tk"),x=E("input"),c=E("button","Перевірити","b"),m=E("b");d.append(E("span",q),x,c,m);
+c.onclick=()=>{if(d.dataset.d)return;if(x.value.trim().toUpperCase().replace(/^0+(?=\d)/,"")==r){d.dataset.d=1;S[i].g++;m.textContent="✔ Вірно";x.disabled=true;upd(i)}else m.textContent="✘ Спробуйте ще раз"};s.append(d)});
+if(p.x)s.append(E("div",p.x));
+s.append(E("h3","Практична робота"));const w=E("div",null,"w");
+p.w.forEach(f=>{if(f[0][0]=="#"){w.append(E("h4",f[0].slice(1)));return}const l=E("label",f[0]);let x;
+if(f[1]=="t"){x=E("textarea");x.rows=3;x.oninput=()=>{x.style.height="auto";x.style.height=x.scrollHeight+"px"}}
+else if(f[1]=="s")x=E("select",'<option value="">— оберіть —</option>'+f[2].map(o=>"<option>"+o+"</option>").join(""));else x=E("input");
+x.className="f";l.append(x);w.append(l)});s.append(w);
+const r=E("div","<h3>Результат частини</h3><p id='r"+i+"'></p>","rep");
+s.append(r);s.oninput=()=>upd(i);$("main").append(s);upd(i)});
+function go(){const i=Math.min(2,Math.max(0,(parseInt(location.hash.slice(1))||1)-1));P.forEach((_,j)=>{$("#s"+j).classList.toggle("on",j==i);$("#t"+j).classList.toggle("on",j==i)})}
+onhashchange=go;go();document.querySelectorAll("input,textarea,select").forEach(e=>e.autocomplete="off");document.querySelectorAll("input:not([type=number])").forEach(e=>{e.readOnly=true;e.addEventListener("focus",()=>{e.readOnly=false})});$("#nm").value=$("#kl").value="";onpageshow=e=>{if(e.persisted)location.reload()};$("#dt").textContent=DATE;
+</script></body></html>
